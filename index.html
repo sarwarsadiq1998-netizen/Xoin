@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XOIN Super App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg: #050509;
+            --card: #0c0c16;
+            --accent: #7c4dff;
+            --gold: #f1c40f;
+            --text: #ffffff;
+            --search-bg: #1a1a2e;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            text-align: center;
+            padding: 15px;
+            margin: 0;
+        }
+
+        /* شريط البحث (Google Style) */
+        .search-container {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border-radius: 25px;
+            border: 1px solid var(--accent);
+            background-color: var(--search-bg);
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-bar:focus {
+            box-shadow: 0 0 15px rgba(124, 77, 255, 0.4);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: var(--accent);
+        }
+
+        /* الملف الشخصي */
+        .user-profile {
+            background: linear-gradient(135deg, #131326 0%, #0c0c16 100%);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 1px solid #1e1e30;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: right;
+        }
+
+        .profile-pic {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            object-fit: cover;
+        }
+
+        .points {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00e676;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .action-card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #1e1e30;
+        }
+
+        .full-width { grid-column: span 2; }
+
+        .locked { opacity: 0.5; position: relative; }
+        .lock-tag {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: #ff1744;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-bar" placeholder="ابحث في XOIN أو Google..." onkeydown="if(event.key==='Enter') googleSearch(this.value)">
+    </div>
+
+    <div class="user-profile">
+        <img src="profile.jpg" alt="👤" class="profile-pic" onerror="this.src='https://ui-avatars.com/api/?name=User&background=7c4dff&color=fff'">
+        <div>
+            <div style="font-weight: bold;" id="user-name">تحميل...</div>
+            <div class="points">2,450 XP</div>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="action-card" onclick="tg.showAlert('ميزة الأسئلة المجهولة قريباً!')">
+            <div style="font-size: 25px;">❓</div>
+            <div>أسئلة مجهولة</div>
+        </div>
+        <div class="action-card" onclick="tg.showAlert('صندوق الرسائل فارغ حالياً')">
+            <div style="font-size: 25px;">📩</div>
+            <div>رسائلي</div>
+        </div>
+        <div class="action-card full-width locked" onclick="tg.showAlert('يجب الوصول للمستوى 10 لفتح تحدي الصور!')">
+            <span class="lock-tag">🔒 ليفل 10</span>
+            <div style="font-size: 25px;">🖼️</div>
+            <div>تحدي إيجاد الفرق</div>
+        </div>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function googleSearch(query) {
+            if (query.trim() !== "") {
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}`, '_blank');
+            }
+        }
+
+        if (tg.initDataUnsafe.user) {
+            document.getElementById('user-name').innerText = tg.initDataUnsafe.user.first_name;
+        } else {
+            document.getElementById('user-name').innerText = "مستخدم XOIN";
+        }
+    </script>
+</body>
+</html>
